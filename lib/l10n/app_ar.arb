@@ -1,0 +1,27 @@
+{
+  "@@locale": "ar",
+  "appTitle": "مول QR",
+  "homeTitle": "الرئيسية",
+  "dashboardTitle": "لوحة الإحصائيات",
+  "payloadLabel": "المحتوى أو الرابط",
+  "titleLabel": "العنوان (اختياري)",
+  "save": "حفظ",
+  "openStore": "متجر التطبيقات",
+  "platformLabel": "المنصة",
+  "totalRecords": "إجمالي السجلات",
+  "pendingLabel": "في انتظار المزامنة",
+  "lastActivity": "آخر نشاط",
+  "noneYet": "لا يوجد بعد",
+  "emptyList": "لا توجد رموز QR بعد. أضف واحداً أدناه.",
+  "payloadEmpty": "أدخل محتوى للترميز.",
+  "payloadTooLong": "يجب ألا يتجاوز المحتوى 2048 حرفاً.",
+  "syncPending": "قيد الانتظار",
+  "syncSynced": "متزامن",
+  "syncFailed": "فشل",
+  "errorWithMessage": "خطأ: {message}",
+  "@errorWithMessage": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  }
+}

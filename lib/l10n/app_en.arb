@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "appTitle": "QR Mall",
+  "homeTitle": "Home",
+  "dashboardTitle": "Dashboard",
+  "payloadLabel": "Content or URL",
+  "titleLabel": "Title (optional)",
+  "save": "Save",
+  "openStore": "App store",
+  "platformLabel": "Platform",
+  "totalRecords": "Total records",
+  "pendingLabel": "Pending sync",
+  "lastActivity": "Last activity",
+  "noneYet": "None yet",
+  "emptyList": "No QR codes yet. Add one below.",
+  "payloadEmpty": "Enter content to encode.",
+  "payloadTooLong": "Content must be at most 2048 characters.",
+  "syncPending": "Pending",
+  "syncSynced": "Synced",
+  "syncFailed": "Failed",
+  "errorWithMessage": "Error: {message}",
+  "@errorWithMessage": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  }
+}
