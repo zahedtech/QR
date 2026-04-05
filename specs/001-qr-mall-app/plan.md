@@ -6,12 +6,12 @@
 
 ## Summary
 
-Deliver a Flutter mobile app that creates immutable **QrRecord** entries (title + payload), persists them to **Firestore** in an **open demo** collection, shows a **scannable QR** with an **animated frame**, provides a **dashboard** (count + last creation time), **dark theme**, **RTL/locale** support, **platform + store link**, and **offline-tolerant** creates using Firestore persistence and visible **sync status**.
+Deliver a Flutter mobile app that creates immutable **QrRecord** entries (title + payload), persists them to **Firestore** in an **open demo** collection, shows a **scannable QR** with an **animated frame**, provides a **dashboard** (count + last creation time), **dark theme**, **RTL/locale** support, **platform + store link**, **offline-tolerant** creates using Firestore persistence and visible **sync status**, and optionally a **smart store QR**: user enters **Apple + Google Play** URLs plus a **redirect base URL**; the app encodes **one** HTTPS URL (see static `store_redirect` page on Firebase Hosting) and supports **sharing** the QR image and the URL (`share_plus`).
 
 ## Technical Context
 
 **Language/Version**: Dart 3.x / Flutter 3.x stable  
-**Primary Dependencies**: `firebase_core`, `cloud_firestore`, `qr_flutter`, `url_launcher`, `flutter_localizations`, `intl`  
+**Primary Dependencies**: `firebase_core`, `cloud_firestore`, `qr_flutter`, `url_launcher`, `share_plus`, `flutter_localizations`, `intl`  
 **Storage**: Cloud Firestore collection `qr_records`; local SDK cache via Firestore persistence (offline queue)  
 **Testing**: `flutter_test` (unit/widget for validators); integration tests optional  
 **Target Platform**: iOS 15+, Android API 21+ (typical Flutter defaults)  
@@ -64,7 +64,10 @@ lib/
 │   └── qr_record.dart
 ├── services/
 │   ├── firestore_service.dart
-│   └── device_service.dart
+│   ├── device_service.dart
+│   └── smart_store_url_builder.dart   # builds single redirect URL from base + ios + android
+├── hosting/                            # optional: static redirect page for Firebase Hosting
+│   └── store_redirect.html
 ├── screens/
 │   ├── home_screen.dart
 │   └── dashboard_screen.dart

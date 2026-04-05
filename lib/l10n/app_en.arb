@@ -21,7 +21,32 @@
   "errorWithMessage": "Error: {message}",
   "@errorWithMessage": {
     "placeholders": {
-      "message": { "type": "String" }
+      "message": {
+        "type": "String"
+      }
     }
-  }
+  },
+  "smartQrTab": "Smart QR",
+  "storeLinksTitle": "Store links",
+  "appleStoreUrl": "Apple App Store",
+  "googlePlayUrl": "Google Play",
+  "redirectBaseUrl": "Smart redirect page (HTTPS)",
+  "generateSmartQr": "Generate smart QR",
+  "flowOneQr": "One QR",
+  "flowDeviceCheck": "Device check",
+  "flowAppStore": "App Store",
+  "flowGooglePlay": "Google Play",
+  "qrSmartCaption": "This QR opens the smart redirect page",
+  "downloadQrImage": "Download QR image",
+  "shareQr": "Share",
+  "shareQrSubject": "Smart store link",
+  "scanStatsTitle": "Scan statistics",
+  "scanTotal": "Total scans",
+  "scanIos": "iPhone / iPad",
+  "scanAndroid": "Android",
+  "urlInvalid": "Enter a valid https:// link",
+  "smartUrlTooLong": "Smart link is too long (max 2048). Shorten URLs.",
+  "fillAllFields": "Fill Apple, Google, and redirect base URLs",
+  "savedToGallery": "Saved to gallery",
+  "permissionDenied": "Permission denied"
 }

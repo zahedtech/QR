@@ -211,6 +211,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error: {message}'**
   String errorWithMessage(String message);
+
+  /// No description provided for @smartQrTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart QR'**
+  String get smartQrTab;
+
+  /// No description provided for @storeLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Store links'**
+  String get storeLinksTitle;
+
+  /// No description provided for @appleStoreUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple App Store'**
+  String get appleStoreUrl;
+
+  /// No description provided for @googlePlayUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play'**
+  String get googlePlayUrl;
+
+  /// No description provided for @redirectBaseUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart redirect page (HTTPS)'**
+  String get redirectBaseUrl;
+
+  /// No description provided for @generateSmartQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate smart QR'**
+  String get generateSmartQr;
+
+  /// No description provided for @flowOneQr.
+  ///
+  /// In en, this message translates to:
+  /// **'One QR'**
+  String get flowOneQr;
+
+  /// No description provided for @flowDeviceCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Device check'**
+  String get flowDeviceCheck;
+
+  /// No description provided for @flowAppStore.
+  ///
+  /// In en, this message translates to:
+  /// **'App Store'**
+  String get flowAppStore;
+
+  /// No description provided for @flowGooglePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play'**
+  String get flowGooglePlay;
+
+  /// No description provided for @qrSmartCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR opens the smart redirect page'**
+  String get qrSmartCaption;
+
+  /// No description provided for @downloadQrImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Download QR image'**
+  String get downloadQrImage;
+
+  /// No description provided for @shareQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareQr;
+
+  /// No description provided for @shareQrSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart store link'**
+  String get shareQrSubject;
+
+  /// No description provided for @scanStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan statistics'**
+  String get scanStatsTitle;
+
+  /// No description provided for @scanTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total scans'**
+  String get scanTotal;
+
+  /// No description provided for @scanIos.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone / iPad'**
+  String get scanIos;
+
+  /// No description provided for @scanAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get scanAndroid;
+
+  /// No description provided for @urlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid https:// link'**
+  String get urlInvalid;
+
+  /// No description provided for @smartUrlTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart link is too long (max 2048). Shorten URLs.'**
+  String get smartUrlTooLong;
+
+  /// No description provided for @fillAllFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill Apple, Google, and redirect base URLs'**
+  String get fillAllFields;
+
+  /// No description provided for @savedToGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to gallery'**
+  String get savedToGallery;
+
+  /// No description provided for @permissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied'**
+  String get permissionDenied;
 }
 
 class _AppLocalizationsDelegate

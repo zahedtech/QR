@@ -21,7 +21,32 @@
   "errorWithMessage": "خطأ: {message}",
   "@errorWithMessage": {
     "placeholders": {
-      "message": { "type": "String" }
+      "message": {
+        "type": "String"
+      }
     }
-  }
+  },
+  "smartQrTab": "QR ذكي",
+  "storeLinksTitle": "روابط المتاجر",
+  "appleStoreUrl": "متجر آبل",
+  "googlePlayUrl": "متجر جوجل بلاي",
+  "redirectBaseUrl": "صفحة التوجيه الذكي (HTTPS)",
+  "generateSmartQr": "توليد QR الذكي",
+  "flowOneQr": "واحد QR",
+  "flowDeviceCheck": "فحص نوع الجهاز",
+  "flowAppStore": "App Store",
+  "flowGooglePlay": "Google Play",
+  "qrSmartCaption": "هذا الـ QR يشير إلى صفحة التوجيه الذكي",
+  "downloadQrImage": "تحميل صورة QR",
+  "shareQr": "مشاركة",
+  "shareQrSubject": "رابط المتاجر الذكي",
+  "scanStatsTitle": "إحصائيات المسح",
+  "scanTotal": "إجمالي القراءات",
+  "scanIos": "آيفون / آيباد",
+  "scanAndroid": "أندرويد",
+  "urlInvalid": "أدخل رابطاً صحيحاً يبدأ بـ https://",
+  "smartUrlTooLong": "الرابط طويل جداً (الحد 2048). قصّر الروابط.",
+  "fillAllFields": "أكمل روابط آبل وجوجل وصفحة التوجيه",
+  "savedToGallery": "تم الحفظ في الألبوم",
+  "permissionDenied": "الإذن مرفوض"
 }

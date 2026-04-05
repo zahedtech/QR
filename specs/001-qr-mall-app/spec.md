@@ -15,6 +15,10 @@
 - Q: UI language policy? → A: **Follow OS locale**; support **RTL** layout when the active locale is right-to-left (e.g. Arabic).
 - Q: Maximum payload length? → A: **2048 characters** (inclusive); longer input is **blocked** with a clear validation message before save or queue.
 
+### Session 2026-04-05
+
+- Q: One “smart” QR for both App Store and Google Play, with two links entered in the app, plus sharing? → A: The **bitmap encodes a single string** (one URL). **Smart routing** happens when that URL is opened in a browser: a small **HTTPS redirect page** (e.g. Firebase Hosting) reads **two** query parameters (or equivalent) and sends **iOS/iPadOS** visitors to the Apple URL and **Android** visitors to the Google Play URL (typically via `navigator.userAgent` or server-side `User-Agent`). The app stores **both** store URLs, a configurable **redirect base URL**, and generates the **one encoded URL** for the QR. Users MUST be able to **share** the QR (image and/or the link) via the system share sheet.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Create, persist, and display QR records (Priority: P1)
@@ -67,6 +71,22 @@ The app presents a consistent dark visual theme. The QR is shown inside an anima
 
 ---
 
+### User Story 4 - Smart store QR (one image, two configured links) and share (Priority: P3)
+
+A user enters **two** HTTPS links: **Apple App Store** and **Google Play**. The app builds **one** final URL (the smart redirect URL) that is encoded in the QR. Scanning opens that URL in a browser; a small **hosted HTTPS page** (deployed separately, e.g. Firebase Hosting) redirects **iPhone/iPad** visitors to the Apple link and **Android** visitors to the Play link. The user can **share** the QR as an image and/or share the encoded URL.
+
+**Why this priority**: One printed code for all devices while keeping both destinations explicit in the app.
+
+**Independent Test**: Configure known store URLs and a test redirect base; generate QR; open the encoded URL on iOS and Android browsers and confirm destinations; use share and verify image or URL is received.
+
+**Acceptance Scenarios**:
+
+1. **Given** valid Apple and Play HTTPS URLs and a configured redirect base URL, **When** the user generates the smart store QR, **Then** the encoded string is **one** HTTPS URL within the **2048**-character limit per the redirect contract.
+2. **Given** a smart store QR on screen, **When** the user chooses **Share**, **Then** the system share sheet supports sharing the **QR image** and/or the **URL** text.
+3. **Given** the redirect page is deployed, **When** a visitor opens the smart URL, **Then** they are routed to the Apple URL on iOS/iPadOS and to the Play URL on Android (subject to normal browser behavior).
+
+---
+
 ### Edge Cases
 
 - Empty or whitespace-only payload on save: validation prevents persistence and explains the issue.
@@ -78,6 +98,7 @@ The app presents a consistent dark visual theme. The QR is shown inside an anima
 - Clock skew: “last activity” uses server timestamps where possible to avoid misleading ordering.
 - Special characters and international text in payload: QR must encode content as intended for scanners.
 - Shared open collection: concurrent **creates** from multiple clients add documents; without auth, malicious or accidental flooding is possible; mitigations are out of scope for this demo.
+- **Smart store URL** exceeds **2048** characters after URL-encoding: block with guidance (shorter store links, shorter base URL, or external short link service — product choice).
 
 ## Requirements *(mandatory)*
 
@@ -97,13 +118,19 @@ The app presents a consistent dark visual theme. The QR is shown inside an anima
 - **FR-010**: System MUST handle Firestore and network failures with user-visible feedback and without claiming success when persistence failed.
 - **FR-010a**: System MUST support **offline creation** of new records via a **local queue**, **automatic or user-triggered retry** when connectivity returns, and **per-record sync status** (e.g., pending / synced / failed).
 - **FR-011**: For this release, the backend MUST operate as an **open shared store**: there is **no per-user isolation**; any client that can reach the collection per security rules sees the same corpus of **QrRecord** documents. A future release MUST revisit authentication and rules before production use where privacy is required.
+- **FR-012**: In **smart store QR** mode, the user MUST be able to enter **Apple App Store** and **Google Play** HTTPS URLs, plus a **redirect base URL** (HTTPS) pointing to the deployed redirect page (same origin as the static HTML/JS asset in documentation).
+- **FR-013**: The system MUST derive **exactly one** HTTPS string to encode in the QR by composing `redirectBase` with **both** destinations per a **documented contract** (e.g. `?ios=<encoded>&android=<encoded>`); MUST reject if the final string exceeds **2048** characters; MUST persist that string as **`payload`** for the record when saving in this mode.
+- **FR-014**: The user MUST be able to **share** the QR using the OS share sheet: **share QR as image** and **share encoded URL as text** (both need not be simultaneous in one tap, but both capabilities MUST exist in the UI).
+- **FR-015**: Project documentation MUST include a **deployable static redirect page** (e.g. `store_redirect.html`) and Hosting steps so the smart URL resolves correctly on real devices.
 
 ### Key Entities *(include if feature involves data)*
 
 - **QrRecord**: A single saved QR item. Represents user-facing content to encode.
   - **id**: Unique document identifier.
   - **title**: Optional short label for lists and headers.
-  - **payload**: Required string to encode (plain text or URL).
+  - **payload**: Required string to encode (plain text, arbitrary URL, or **computed smart-store URL**).
+  - **recordKind** (optional): `generic` | `smartStore` — when `smartStore`, source fields below MAY be stored for audit/display; **encoded value** remains **`payload`**.
+  - **appleStoreUrl** / **googlePlayUrl** / **redirectBaseUrl** (optional): Required inputs when creating a **smart store** QR; used only to build **`payload`**.
   - **createdAt**: When the record was first saved (server time when synced; local provisional time may apply until sync).
   - **updatedAt**: Optional; if present, mirrors **`createdAt`** for this release (no user-triggered updates).
   - **syncStatus**: For each item visible in the UI — e.g. **pending** (queued), **synced** (confirmed on server), **failed** (sync error until resolved).
@@ -123,3 +150,4 @@ The app presents a consistent dark visual theme. The QR is shown inside an anima
 - **SC-002**: After saving **5** distinct records, the dashboard reports **total count = 5** and **last activity** matching the newest timestamp within **one minute** of server time resolution.
 - **SC-003**: In usability testing, **90%** of participants successfully complete “create + view QR + find record again after returning to the app” on first attempt without support.
 - **SC-004**: On supported Android and iOS builds, **100%** of store-link activations open a valid marketplace URL for the app (no dead links in production configuration).
+- **SC-005**: For a configured smart-store QR, **95%** of test users successfully complete **share** to another app and the recipient can open the **URL** or view the **image** without assistance.

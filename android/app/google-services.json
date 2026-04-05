@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "25433020835",
+    "project_id": "qr-mall",
+    "storage_bucket": "qr-mall.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:25433020835:android:0235765dfc6fba03726216",
+        "android_client_info": {
+          "package_name": "com.qrmall.app.qr_mall"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYM-2s8Xqloq2EfxNz9C-Zi5m4ySG6o3g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

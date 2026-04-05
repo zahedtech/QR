@@ -66,4 +66,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String errorWithMessage(String message) {
     return 'Error: $message';
   }
+
+  @override
+  String get smartQrTab => 'Smart QR';
+
+  @override
+  String get storeLinksTitle => 'Store links';
+
+  @override
+  String get appleStoreUrl => 'Apple App Store';
+
+  @override
+  String get googlePlayUrl => 'Google Play';
+
+  @override
+  String get redirectBaseUrl => 'Smart redirect page (HTTPS)';
+
+  @override
+  String get generateSmartQr => 'Generate smart QR';
+
+  @override
+  String get flowOneQr => 'One QR';
+
+  @override
+  String get flowDeviceCheck => 'Device check';
+
+  @override
+  String get flowAppStore => 'App Store';
+
+  @override
+  String get flowGooglePlay => 'Google Play';
+
+  @override
+  String get qrSmartCaption => 'This QR opens the smart redirect page';
+
+  @override
+  String get downloadQrImage => 'Download QR image';
+
+  @override
+  String get shareQr => 'Share';
+
+  @override
+  String get shareQrSubject => 'Smart store link';
+
+  @override
+  String get scanStatsTitle => 'Scan statistics';
+
+  @override
+  String get scanTotal => 'Total scans';
+
+  @override
+  String get scanIos => 'iPhone / iPad';
+
+  @override
+  String get scanAndroid => 'Android';
+
+  @override
+  String get urlInvalid => 'Enter a valid https:// link';
+
+  @override
+  String get smartUrlTooLong =>
+      'Smart link is too long (max 2048). Shorten URLs.';
+
+  @override
+  String get fillAllFields => 'Fill Apple, Google, and redirect base URLs';
+
+  @override
+  String get savedToGallery => 'Saved to gallery';
+
+  @override
+  String get permissionDenied => 'Permission denied';
 }

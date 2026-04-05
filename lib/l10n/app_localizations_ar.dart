@@ -66,4 +66,73 @@ class AppLocalizationsAr extends AppLocalizations {
   String errorWithMessage(String message) {
     return 'خطأ: $message';
   }
+
+  @override
+  String get smartQrTab => 'QR ذكي';
+
+  @override
+  String get storeLinksTitle => 'روابط المتاجر';
+
+  @override
+  String get appleStoreUrl => 'متجر آبل';
+
+  @override
+  String get googlePlayUrl => 'متجر جوجل بلاي';
+
+  @override
+  String get redirectBaseUrl => 'صفحة التوجيه الذكي (HTTPS)';
+
+  @override
+  String get generateSmartQr => 'توليد QR الذكي';
+
+  @override
+  String get flowOneQr => 'واحد QR';
+
+  @override
+  String get flowDeviceCheck => 'فحص نوع الجهاز';
+
+  @override
+  String get flowAppStore => 'App Store';
+
+  @override
+  String get flowGooglePlay => 'Google Play';
+
+  @override
+  String get qrSmartCaption => 'هذا الـ QR يشير إلى صفحة التوجيه الذكي';
+
+  @override
+  String get downloadQrImage => 'تحميل صورة QR';
+
+  @override
+  String get shareQr => 'مشاركة';
+
+  @override
+  String get shareQrSubject => 'رابط المتاجر الذكي';
+
+  @override
+  String get scanStatsTitle => 'إحصائيات المسح';
+
+  @override
+  String get scanTotal => 'إجمالي القراءات';
+
+  @override
+  String get scanIos => 'آيفون / آيباد';
+
+  @override
+  String get scanAndroid => 'أندرويد';
+
+  @override
+  String get urlInvalid => 'أدخل رابطاً صحيحاً يبدأ بـ https://';
+
+  @override
+  String get smartUrlTooLong => 'الرابط طويل جداً (الحد 2048). قصّر الروابط.';
+
+  @override
+  String get fillAllFields => 'أكمل روابط آبل وجوجل وصفحة التوجيه';
+
+  @override
+  String get savedToGallery => 'تم الحفظ في الألبوم';
+
+  @override
+  String get permissionDenied => 'الإذن مرفوض';
 }
