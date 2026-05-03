@@ -33,4 +33,4 @@
 
 - **Firebase** appears only under **Assumptions** as stakeholder direction; functional requirements use “cloud backend” / outcome language.
 - **Muted UI** SC-003 references a rubric to be defined during planning (threshold vs. reference palette).
-- **Phone + password**: SMS verification assumed for first registration; confirm in `/speckit.clarify` if password-only without SMS is required.
+- **`/speckit.clarify` (2026-04-05)**: Auth is **email + password** only (no SMS OTP). **Password reset** is **out of scope** for this release. Smart links on **desktop**: direct to store URLs, **no** intermediate text/marketing web page.

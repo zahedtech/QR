@@ -1,12 +1,58 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /qr_records/{id} {
-      allow read, write: if true;
+
+    match /redirect_registry/{rid} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.auth != null
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.kind == 'hub'
+          && request.resource.data.destinationUrl is string;
+      allow update: if request.auth != null
+          && resource.data.ownerUid == request.auth.uid;
+      allow delete: if request.auth != null
+          && resource.data.ownerUid == request.auth.uid;
     }
+
+    match /users/{userId}/qr_records/{recordId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, delete: if request.auth != null && request.auth.uid == userId;
+      allow update: if (request.auth != null && request.auth.uid == userId)
+        || (request.auth == null && resource != null && scanCountIncrementOnly());
+    }
+
+    match /users/{userId}/counters/{counterId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth == null && counterId == 'summary'
+        && totalScansIncrementOnly();
+    }
+
     match /scan_stats/{doc} {
-      allow read: if true;
-      allow create, update: if true;
+      allow read: if request.auth != null;
+      allow create, update: if request.auth == null && (
+        doc == 'global' ||
+        doc.matches('^c_[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$') ||
+        doc.matches('^h_[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
+      );
+      allow delete: if false;
     }
   }
+}
+
+function scanCountIncrementOnly() {
+  return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['scanCount'])
+    && request.resource.data.scanCount is int
+    && request.resource.data.scanCount == int(resource.data.get('scanCount', 0)) + 1;
+}
+
+function totalScansIncrementOnly() {
+  return (resource == null
+      && request.resource.data.keys().hasOnly(['totalScans'])
+      && request.resource.data.totalScans is int
+      && request.resource.data.totalScans == 1)
+    || (resource != null
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['totalScans'])
+      && request.resource.data.totalScans is int
+      && request.resource.data.totalScans == resource.data.totalScans + 1);
 }

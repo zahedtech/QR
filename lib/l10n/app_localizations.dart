@@ -110,10 +110,190 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get homeTitle;
 
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAccountSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccountSummary;
+
+  /// No description provided for @settingsNoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get settingsNoEmail;
+
+  /// No description provided for @destinationUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination (opens after scan)'**
+  String get destinationUrlLabel;
+
+  /// No description provided for @destinationUrlEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a destination https link.'**
+  String get destinationUrlEmpty;
+
+  /// No description provided for @homeSegmentSimpleLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple link'**
+  String get homeSegmentSimpleLink;
+
+  /// No description provided for @homeSegmentSmartStore.
+  ///
+  /// In en, this message translates to:
+  /// **'App stores'**
+  String get homeSegmentSmartStore;
+
+  /// No description provided for @smartStoreConfiguratorSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart redirect'**
+  String get smartStoreConfiguratorSubtitle;
+
+  /// No description provided for @generatedCampaignHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated campaign'**
+  String get generatedCampaignHeading;
+
+  /// No description provided for @homeSimpleHeroLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable QR for'**
+  String get homeSimpleHeroLine1;
+
+  /// No description provided for @homeSimpleHeroLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'your link'**
+  String get homeSimpleHeroLine2;
+
+  /// No description provided for @homeSimpleHubSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The QR encodes a fixed scan URL; you can change the destination later without reprinting.'**
+  String get homeSimpleHubSubtitle;
+
+  /// No description provided for @homeTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional label…'**
+  String get homeTitleHint;
+
+  /// No description provided for @scanPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get scanPhone;
+
+  /// No description provided for @scanTablet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablet'**
+  String get scanTablet;
+
+  /// No description provided for @scanDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop'**
+  String get scanDesktop;
+
+  /// No description provided for @scanOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get scanOther;
+
+  /// No description provided for @catalogDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get catalogDelete;
+
+  /// No description provided for @catalogDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this item?'**
+  String get catalogDeleteConfirmTitle;
+
+  /// No description provided for @catalogDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from your list. Printed QR codes will stop working for tracked links.'**
+  String get catalogDeleteConfirmBody;
+
+  /// No description provided for @catalogMigrateToHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to stable tracked link'**
+  String get catalogMigrateToHub;
+
+  /// No description provided for @catalogMigrateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Link upgraded. QR preview updated.'**
+  String get catalogMigrateSuccess;
+
+  /// No description provided for @legacyPlainQrBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR encodes your URL directly. Upgrade for a stable code and scan stats.'**
+  String get legacyPlainQrBanner;
+
+  /// No description provided for @stableScanUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable scan URL (in QR)'**
+  String get stableScanUrlLabel;
+
+  /// No description provided for @destinationCurrentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination after scan'**
+  String get destinationCurrentLabel;
+
+  /// No description provided for @statisticsSubtitleUserOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your links only — scans counted via redirect.'**
+  String get statisticsSubtitleUserOnly;
+
+  /// No description provided for @statisticsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a link from Home to see statistics here.'**
+  String get statisticsEmpty;
+
+  /// No description provided for @statisticsNoScansYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No scans recorded yet for this link.'**
+  String get statisticsNoScansYet;
+
+  /// No description provided for @statisticsLegacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct QR link — only saves made before upgrade log scans here.'**
+  String get statisticsLegacyNote;
+
+  /// No description provided for @catalogDeleteDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Item removed'**
+  String get catalogDeleteDone;
+
   /// No description provided for @dashboardTitle.
   ///
   /// In en, this message translates to:
-  /// **'Dashboard'**
+  /// **'Statistics'**
   String get dashboardTitle;
 
   /// No description provided for @payloadLabel.
@@ -349,6 +529,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permission denied'**
   String get permissionDenied;
+
+  /// No description provided for @authSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your email and password.'**
+  String get authSignInSubtitle;
+
+  /// No description provided for @authRegisterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account with email and password.'**
+  String get authRegisterSubtitle;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authFieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get authFieldRequired;
+
+  /// No description provided for @authInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authInvalidEmail;
+
+  /// No description provided for @authUserDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get authUserDisabled;
+
+  /// No description provided for @authWrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password.'**
+  String get authWrongCredentials;
+
+  /// No description provided for @authEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already exists for this email.'**
+  String get authEmailInUse;
+
+  /// No description provided for @authWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters.'**
+  String get authWeakPassword;
+
+  /// No description provided for @authTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get authTooManyRequests;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignIn;
+
+  /// No description provided for @authRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get authRegister;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get authHaveAccount;
+
+  /// No description provided for @authNeedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Need an account? Register'**
+  String get authNeedAccount;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @saveHomeQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to catalog'**
+  String get saveHomeQr;
+
+  /// No description provided for @saveSmartCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Save campaign to catalog'**
+  String get saveSmartCampaign;
+
+  /// No description provided for @campaignSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign saved to catalog'**
+  String get campaignSaved;
+
+  /// No description provided for @campaignUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign updated'**
+  String get campaignUpdated;
+
+  /// No description provided for @newCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'New campaign'**
+  String get newCampaign;
+
+  /// No description provided for @editRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editRecord;
+
+  /// No description provided for @recordKindHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home QR'**
+  String get recordKindHome;
+
+  /// No description provided for @recordKindSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart store'**
+  String get recordKindSmart;
+
+  /// No description provided for @scanGlobalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All campaigns (global)'**
+  String get scanGlobalTitle;
+
+  /// No description provided for @scanCampaignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This campaign'**
+  String get scanCampaignTitle;
+
+  /// No description provided for @saveBeforeShareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a QR first.'**
+  String get saveBeforeShareHint;
+
+  /// No description provided for @noCampaignStats.
+  ///
+  /// In en, this message translates to:
+  /// **'No smart campaigns in catalog yet.'**
+  String get noCampaignStats;
+
+  /// No description provided for @untitledCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled campaign'**
+  String get untitledCampaign;
+
+  /// No description provided for @catalogHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A single link that sends users to the right store for their device.'**
+  String get catalogHeroSubtitle;
+
+  /// No description provided for @savedQrTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My links'**
+  String get savedQrTab;
+
+  /// No description provided for @catalogPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved QR codes'**
+  String get catalogPageTitle;
+
+  /// No description provided for @catalogPageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you created from Home or Smart QR is stored in the cloud for your account. Tap an item to see the link, edit fields, and preview the QR.'**
+  String get catalogPageSubtitle;
+
+  /// No description provided for @catalogDetailSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Link and preview'**
+  String get catalogDetailSection;
+
+  /// No description provided for @savedQrScanCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} scans'**
+  String savedQrScanCount(String count);
+
+  /// No description provided for @userTotalScansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your total scans (saved links)'**
+  String get userTotalScansTitle;
 }
 
 class _AppLocalizationsDelegate
