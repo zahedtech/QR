@@ -1,3 +1,4 @@
+
 # Data Model — 003 Firebase Per-User Data
 
 ## Entity: UserAccount (Firebase Auth)
